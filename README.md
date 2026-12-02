@@ -16,7 +16,7 @@ mise run harness-setup
 mise run harness-check
 ```
 
-Copier 9.19.1 从 `chrono-harness/chrono-harness-copier@aa3bf59a3aa29b9dec62957d3e8b17063a526e9f` 渲染本仓的 21 个默认组件。选择和宿主参数记录在 `.chrono-harness/template-answers.yml`。安装任务先执行 `.chrono-harness/install-tools.sh` 安装各组件的固定版本，然后运行本仓 `bootstrap.py` 的 `all` profile。组件配方与原生集成发行各有独立的版本和平台摘要，原生工具与 SDK 的路径仍由下文的宿主配置选择。
+Copier 9.19.1 从 `chrono-harness/chrono-harness-copier@v0.1.67` 渲染本仓的 21 个默认组件。选择和宿主参数记录在 `.chrono-harness/template-answers.yml`。安装任务先执行 `.chrono-harness/install-tools.sh` 安装各组件的固定版本，然后运行本仓 `bootstrap.py` 的 `all` profile。组件配方与原生集成发行各有独立的版本和平台摘要，原生工具与 SDK 的路径仍由下文的宿主配置选择。
 
 `harness-check` 直接调用 `.chrono-harness/bin/chrono-harness check`。Copier 答案设定 `generate_check: false`，由 `.github/workflows/chrono-ci.yml` 的 detector、四个单元和汇总提供 `chrono / collection`。Copier 的单作业 scaffold 会另建检查和登记，无法承接这些独立 SDK profile、单元报告和汇总绑定。根指南继续由本仓的 instruction manifest、catalog 和 `chrono-instructions generate` 维护，安装入口沿用该所有权。Copier 的 Dependabot 和路线图自动化关闭。
 
@@ -27,7 +27,7 @@ Copier 9.19.1 从 `chrono-harness/chrono-harness-copier@aa3bf59a3aa29b9dec62957d
 | `.config/mise/conf.d/selected-chrono-harness.toml` | Copier 渲染的可执行 mise 模板。mise 读取固定配方和已发布的版本选择，生成供运行时采用的版本及平台配方。 |
 | `.chrono-harness/pr.json` | `chrono-pr` 读取的宿主政策，绑定 `dev` 和 `chrono / collection`。会创建提醒数据库的 PR 操作使用独立检出，避免检查拒绝产物目录之外的未登记文件。 |
 
-逐文件登记见 `.chrono-harness/FILEMAP.json`。安装和渲染判据的证明归 Copier，整 crate 根为 `verification/install_target.rs`，由 Copier 的 `tests/check.sh` 执行。证明输入包括组件成员关系、平台和路径观察、摘要比较及发布选择。本仓验收实际安装、入口转发和下列原生操作，证明根按上游范围使用。新增文件的登记成本为未测量。[固定 Copier 实施合同](https://github.com/chrono-harness/chrono-harness-copier/blob/aa3bf59a3aa29b9dec62957d3e8b17063a526e9f/docs/template-implementation.md)
+逐文件登记见 `.chrono-harness/FILEMAP.json`。安装和渲染判据的证明归 Copier，整 crate 根为 `verification/install_target.rs`，由 Copier 的 `tests/check.sh` 执行。证明输入包括组件成员关系、平台和路径观察、摘要比较及发布选择。本仓验收实际安装、入口转发和下列原生操作，证明根按上游范围使用。新增文件的登记成本为未测量。[固定 Copier 实施合同](https://github.com/chrono-harness/chrono-harness-copier/blob/6966bbf6ccb123c352cebab6dca13d61f0611b9b/docs/template-implementation.md)
 
 ### 原生单元与汇总入口
 
